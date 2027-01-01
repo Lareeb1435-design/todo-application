@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>My Todo App</title>
+<title>Lareeb's Todo App</title>
 <style>
 body { font-family: Arial; background: #f2f2f2; text-align: center; padding: 20px; }
 body.dark { background: #222; color: white; }
@@ -10,15 +10,16 @@ h1 { color: #6c3ce9; }
 input { padding: 12px; width: 60%; border-radius: 10px; border: 1px solid #ccc; font-size: 16px; }
 button { padding: 12px 18px; background: #6c3ce9; color: white; border: none; border-radius: 10px; font-size: 16px; }
 ul { list-style: none; padding: 0; }
-li { background: white; margin: 10px auto; padding: 12px; width: 85%; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
+li { background: white; margin: 10px auto; padding: 12px; width: 85%; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; text-align: left; }
 li button { background: red; padding: 8px 14px; }
 .done { text-decoration: line-through; color: gray; }
+.date { font-size: 12px; color: gray; }
 .colorBtn { width: 35px; height: 35px; border-radius: 50%; padding: 0; margin: 5px; }
 #darkBtn { background: black; padding: 8px 14px; margin: 10px; }
 </style>
 </head>
 <body>
-<h1 id="title">My Todo App</h1>
+<h1 id="title">Lareeb's Todo App</h1>
 <p id="count"></p>
 
 <button class="colorBtn" style="background:#6c3ce9" onclick="changeColor('#6c3ce9')"></button>
@@ -67,14 +68,20 @@ function show() {
   tasks.forEach(function(t, i) {
     if (!t.done) remaining++;
     let li = document.createElement("li");
+    let left = document.createElement("div");
     let span = document.createElement("span");
     span.textContent = t.text;
     if (t.done) span.className = "done";
     span.onclick = function() { tasks[i].done = !tasks[i].done; save(); show(); };
+    let date = document.createElement("div");
+    date.className = "date";
+    date.textContent = t.date || "";
+    left.appendChild(span);
+    left.appendChild(date);
     let btn = document.createElement("button");
     btn.textContent = "Delete";
     btn.onclick = function() { tasks.splice(i, 1); save(); show(); };
-    li.appendChild(span);
+    li.appendChild(left);
     li.appendChild(btn);
     list.appendChild(li);
   });
@@ -84,7 +91,8 @@ function show() {
 function addTask() {
   let text = document.getElementById("task").value;
   if (text == "") return;
-  tasks.push({ text: text, done: false });
+  let today = new Date().toLocaleDateString("en-GB");
+  tasks.push({ text: text, done: false, date: today });
   save();
   show();
   document.getElementById("task").value = "";
