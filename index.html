@@ -1,105 +1,40 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Lareeb's Todo App</title>
-<style>
-body { font-family: Arial; background: #f2f2f2; text-align: center; padding: 20px; }
-body.dark { background: #222; color: white; }
-body.dark li { background: #333; color: white; }
-h1 { color: #6c3ce9; }
-input { padding: 12px; width: 60%; border-radius: 10px; border: 1px solid #ccc; font-size: 16px; }
-button { padding: 12px 18px; background: #6c3ce9; color: white; border: none; border-radius: 10px; font-size: 16px; }
-ul { list-style: none; padding: 0; }
-li { background: white; margin: 10px auto; padding: 12px; width: 85%; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; text-align: left; }
-li button { background: red; padding: 8px 14px; }
-.done { text-decoration: line-through; color: gray; }
-.date { font-size: 12px; color: gray; }
-.colorBtn { width: 35px; height: 35px; border-radius: 50%; padding: 0; margin: 5px; }
-#darkBtn { background: black; padding: 8px 14px; margin: 10px; }
-</style>
+<title>My Daily Tasks</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<h1 id="title">Lareeb's Todo App</h1>
-<p id="count"></p>
-
-<button class="colorBtn" style="background:#6c3ce9" onclick="changeColor('#6c3ce9')"></button>
-<button class="colorBtn" style="background:#e91e63" onclick="changeColor('#e91e63')"></button>
-<button class="colorBtn" style="background:#2196f3" onclick="changeColor('#2196f3')"></button>
-<button class="colorBtn" style="background:#4caf50" onclick="changeColor('#4caf50')"></button>
-<br>
-<button id="darkBtn" onclick="toggleDark()">Dark Mode</button>
-<br>
-
-<input id="task" placeholder="Write a task">
-<button id="addBtn" onclick="addTask()">Add</button>
-<ul id="list"></ul>
-
-<script>
-let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
-let color = localStorage.getItem("color") || "#6c3ce9";
-let dark = localStorage.getItem("dark") == "yes";
-
-function save() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-}
-
-function applyLook() {
-  document.getElementById("title").style.color = color;
-  document.getElementById("addBtn").style.background = color;
-  document.body.className = dark ? "dark" : "";
-}
-
-function changeColor(c) {
-  color = c;
-  localStorage.setItem("color", c);
-  applyLook();
-}
-
-function toggleDark() {
-  dark = !dark;
-  localStorage.setItem("dark", dark ? "yes" : "no");
-  applyLook();
-}
-
-function show() {
-  let list = document.getElementById("list");
-  list.innerHTML = "";
-  let remaining = 0;
-  tasks.forEach(function(t, i) {
-    if (!t.done) remaining++;
-    let li = document.createElement("li");
-    let left = document.createElement("div");
-    let span = document.createElement("span");
-    span.textContent = t.text;
-    if (t.done) span.className = "done";
-    span.onclick = function() { tasks[i].done = !tasks[i].done; save(); show(); };
-    let date = document.createElement("div");
-    date.className = "date";
-    date.textContent = t.date || "";
-    left.appendChild(span);
-    left.appendChild(date);
-    let btn = document.createElement("button");
-    btn.textContent = "Delete";
-    btn.onclick = function() { tasks.splice(i, 1); save(); show(); };
-    li.appendChild(left);
-    li.appendChild(btn);
-    list.appendChild(li);
-  });
-  document.getElementById("count").textContent = remaining + " tasks remaining";
-}
-
-function addTask() {
-  let text = document.getElementById("task").value;
-  if (text == "") return;
-  let today = new Date().toLocaleDateString("en-GB");
-  tasks.push({ text: text, done: false, date: today });
-  save();
-  show();
-  document.getElementById("task").value = "";
-}
-
-applyLook();
-show();
-</script>
+<header>
+<h1>My Daily Tasks</h1>
+<p>Name: Lareeb</p>
+</header>
+<main>
+<section>
+<form>
+<input type="text" placeholder="Task title">
+<input type="date">
+<select>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+<button type="button">Add Task</button>
+</form>
+<div>
+<button>All</button>
+<button>Active</button>
+<button>Completed</button>
+</div>
+<ul>
+<li><span><input type="checkbox"> Complete HTML exercise</span><span class="high">High</span><span>02/01/2027</span><span><button>Edit</button> <button>Delete</button></span></li>
+<li><span><input type="checkbox"> Practice CSS styling</span><span class="medium">Medium</span><span>03/01/2027</span><span><button>Edit</button> <button>Delete</button></span></li>
+<li><span class="done"><input type="checkbox" checked> Read JavaScript notes</span><span class="low">Low</span><span>01/01/2027</span><span><button>Edit</button> <button>Delete</button></span></li>
+<li><span><input type="checkbox"> Push project on GitHub</span><span class="high">High</span><span>02/01/2027</span><span><button>Edit</button> <button>Delete</button></span></li>
+<li><span class="done"><input type="checkbox" checked> Revise Flexbox layout</span><span class="medium">Medium</span><span>01/01/2027</span><span><button>Edit</button> <button>Delete</button></span></li>
+</ul>
+</section>
+</main>
+<footer>Lareeb - My Daily Tasks</footer>
 </body>
 </html>
