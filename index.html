@@ -4,6 +4,8 @@
 <title>My Todo App</title>
 <style>
 body { font-family: Arial; background: #f2f2f2; text-align: center; padding: 20px; }
+body.dark { background: #222; color: white; }
+body.dark li { background: #333; color: white; }
 h1 { color: #6c3ce9; }
 input { padding: 12px; width: 60%; border-radius: 10px; border: 1px solid #ccc; font-size: 16px; }
 button { padding: 12px 18px; background: #6c3ce9; color: white; border: none; border-radius: 10px; font-size: 16px; }
@@ -11,25 +13,59 @@ ul { list-style: none; padding: 0; }
 li { background: white; margin: 10px auto; padding: 12px; width: 85%; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
 li button { background: red; padding: 8px 14px; }
 .done { text-decoration: line-through; color: gray; }
+.colorBtn { width: 35px; height: 35px; border-radius: 50%; padding: 0; margin: 5px; }
+#darkBtn { background: black; padding: 8px 14px; margin: 10px; }
 </style>
 </head>
 <body>
-<h1>My Todo App</h1>
+<h1 id="title">My Todo App</h1>
+<p id="count"></p>
+
+<button class="colorBtn" style="background:#6c3ce9" onclick="changeColor('#6c3ce9')"></button>
+<button class="colorBtn" style="background:#e91e63" onclick="changeColor('#e91e63')"></button>
+<button class="colorBtn" style="background:#2196f3" onclick="changeColor('#2196f3')"></button>
+<button class="colorBtn" style="background:#4caf50" onclick="changeColor('#4caf50')"></button>
+<br>
+<button id="darkBtn" onclick="toggleDark()">Dark Mode</button>
+<br>
+
 <input id="task" placeholder="Task likho">
-<button onclick="addTask()">Add</button>
+<button id="addBtn" onclick="addTask()">Add</button>
 <ul id="list"></ul>
 
 <script>
 let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+let color = localStorage.getItem("color") || "#6c3ce9";
+let dark = localStorage.getItem("dark") == "yes";
 
 function save() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
+function applyLook() {
+  document.getElementById("title").style.color = color;
+  document.getElementById("addBtn").style.background = color;
+  document.body.className = dark ? "dark" : "";
+}
+
+function changeColor(c) {
+  color = c;
+  localStorage.setItem("color", c);
+  applyLook();
+}
+
+function toggleDark() {
+  dark = !dark;
+  localStorage.setItem("dark", dark ? "yes" : "no");
+  applyLook();
+}
+
 function show() {
   let list = document.getElementById("list");
   list.innerHTML = "";
+  let baqi = 0;
   tasks.forEach(function(t, i) {
+    if (!t.done) baqi++;
     let li = document.createElement("li");
     let span = document.createElement("span");
     span.textContent = t.text;
@@ -42,6 +78,7 @@ function show() {
     li.appendChild(btn);
     list.appendChild(li);
   });
+  document.getElementById("count").textContent = baqi + " task baqi hain";
 }
 
 function addTask() {
@@ -53,6 +90,7 @@ function addTask() {
   document.getElementById("task").value = "";
 }
 
+applyLook();
 show();
 </script>
 </body>
