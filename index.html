@@ -29,7 +29,7 @@ li button { background: red; padding: 8px 14px; }
 <button id="darkBtn" onclick="toggleDark()">Dark Mode</button>
 <br>
 
-<input id="task" placeholder="Task likho">
+<input id="task" placeholder="Write a task">
 <button id="addBtn" onclick="addTask()">Add</button>
 <ul id="list"></ul>
 
@@ -63,9 +63,9 @@ function toggleDark() {
 function show() {
   let list = document.getElementById("list");
   list.innerHTML = "";
-  let baqi = 0;
+  let remaining = 0;
   tasks.forEach(function(t, i) {
-    if (!t.done) baqi++;
+    if (!t.done) remaining++;
     let li = document.createElement("li");
     let span = document.createElement("span");
     span.textContent = t.text;
@@ -78,7 +78,7 @@ function show() {
     li.appendChild(btn);
     list.appendChild(li);
   });
-  document.getElementById("count").textContent = baqi + " task baqi hain";
+  document.getElementById("count").textContent = remaining + " tasks remaining";
 }
 
 function addTask() {
